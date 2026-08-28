@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeckMatch — where thesis meets deck</title>
+<meta name="description" content="Two-sided matching for founders and investors. Upload a deck, get matched with the funds whose thesis actually fits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="logo" href="#top">Deck<span>Match</span></a>
+    <nav class="nav">
+      <a href="#how">How it works</a>
+      <a href="#engine">The engine</a>
+      <a href="#build">Build spec</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="kicker">Two-sided matching · Pre-seed through Series A</p>
+    <h1>Where a <em>thesis</em> meets a <em>deck</em>.</h1>
+    <p class="lede">Founders upload one deck. Investors write down what they actually fund, thesis, stage, check size, sector, geography. The engine does the introductions, ranked, explained, and scored on both sides.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#how">See how matching works</a>
+      <a class="btn ghost" href="#build">Read the build spec</a>
+    </div>
+    <dl class="stats">
+      <div><dt>Signals parsed per deck</dt><dd>24</dd></div>
+      <div><dt>Criteria fields per fund</dt><dd>11</dd></div>
+      <div><dt>Match explanation</dt><dd>Always</dd></div>
+    </dl>
+  </section>
+
+  <hr class="rule wrap">
+
+  <section class="section wrap" id="how">
+    <div class="section-head">
+      <h2>One product, two front doors</h2>
+      <p>Both sides fill in a profile. Neither side scrolls a directory.</p>
+    </div>
+
+    <div class="switch" role="tablist" aria-label="Choose a side">
+      <button class="switch-btn is-active" data-side="founder" role="tab" aria-selected="true">For founders</button>
+      <button class="switch-btn" data-side="investor" role="tab" aria-selected="false">For investors</button>
+    </div>
+
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <hr class="rule wrap">
+
+  <section class="section wrap" id="engine">
+    <div class="section-head">
+      <h2>The matching engine</h2>
+      <p>A weighted fit score, not a keyword search. Hard filters first, then soft similarity, then a written reason.</p>
+    </div>
+    <ol class="weights" id="weights"></ol>
+    <figure class="demo" id="demo">
+      <figcaption>Sample match card</figcaption>
+      <div class="demo-card">
+        <div class="demo-top">
+          <div>
+            <p class="demo-name">Northbound Capital</p>
+            <p class="demo-meta">Pre-seed · $250k–$750k · B2B infra · US &amp; Canada</p>
+          </div>
+          <div class="score" aria-label="Fit score 91 out of 100"><span id="scoreNum">0</span><small>fit</small></div>
+        </div>
+        <div class="meter"><i id="meterFill"></i></div>
+        <ul class="reasons" id="reasons"></ul>
+      </div>
+    </figure>
+  </section>
+
+  <hr class="rule wrap">
+
+  <section class="section wrap" id="build">
+    <div class="section-head">
+      <h2>What has to get built</h2>
+      <p>This page is the front of the product. The rest is server-side work, handed to an editor that can ship it.</p>
+    </div>
+    <div class="spec" id="spec"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>DeckMatch · a Maja project</p>
+    <p class="footer-note">Static front end. Auth, uploads, parsing and matching live in the backend.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
